@@ -41,15 +41,26 @@ def at_content(seq):
 
 def main():
     if len(sys.argv) != 2:
-        
-        (__doc__)
+        print(__doc__)
         sys.exit(1)
+
+    gc_values = []
+
     for name, seq in read_fasta(sys.argv[1]):
+        gc = gc_content(seq)
+        gc_values.append(gc)
+
         print(
             f"{name}\tLength = {len(seq)}\t"
-            f"GC = {100 * gc_content(seq):.1f}%\t"
+            f"GC = {100 * gc:.1f}%\t"
             f"AT = {100 * at_content(seq):.1f}%"
         )
+
+    if gc_values:
+        mean_gc = sum(gc_values) / len(gc_values)
+        print(f"Mean GC across all sequences = {100 * mean_gc:.1f}%")
+    else:
+        print("No sequences found.")
         
 if __name__ == "__main__":
     main()
